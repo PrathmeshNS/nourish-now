@@ -1,0 +1,37 @@
+<app-admin-navbar (themeToggle)="toggleTheme()">
+
+  <main class="main-content">
+    <div class="content-header">
+      <h2 class="page-title">Listed Things</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div
+        *ngFor="let card of statsCards"
+        class="stats-card modern-card"
+        [ngClass]="card.title.toLowerCase() === 'ngo' ? 'ngo-theme' : 'hotel-theme'"
+      >
+        <div class="card-content">
+          <div class="card-header-modern">
+            <div class="icon-wrapper">
+              <i class="material-icons">{{ card.title.toLowerCase() === 'ngo' ? 'domain' : 'apartment' }}</i>
+            </div>
+            <h3 class="card-title-modern">{{ card.title }}</h3>
+          </div>
+
+          <div class="stats-container-modern">
+            <div class="stat-block verified-block">
+              <span class="stat-number-modern">{{ card.verified }}</span>
+              <span class="stat-label-modern">Verified</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-block unverified-block">
+              <span class="stat-number-modern">{{ card.unverified }}</span>
+              <span class="stat-label-modern">Unverified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</app-admin-navbar>

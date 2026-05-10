@@ -1,0 +1,129 @@
+<div class="admin-layout" [class.dark-mode]="isDarkMode" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+        <span class="hamburger-icon">☰</span>
+      </button>
+      <button class="desktop-menu-btn" (click)="toggleSidebar()">
+        <span class="hamburger-icon">☰</span>
+      </button>
+      <h1 class="logo">Admin Panel</h1>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input
+          type="text"
+          placeholder="Search"
+          class="search-input"
+          [(ngModel)]="searchQuery"
+          (input)="onSearch($event)"
+          (keyup.enter)="onSearch($event)"
+        />
+        <button
+          class="search-btn"
+          (click)="onSearch({ target: { value: searchQuery } })"
+        >
+          <span class="search-icon">🔍</span>
+        </button>
+        <button
+          *ngIf="searchQuery"
+          class="clear-search-btn"
+          (click)="clearSearch()"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [title]="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+      >
+        <span class="theme-icon">{{ isDarkMode ? "☀️" : "🌙" }}</span>
+      </button>
+
+      <!-- <button class="notification-btn" title="Notifications">
+        <span class="notification-icon">🔔</span>
+        <span class="notification-badge">3</span>
+      </button> -->
+
+      <div class="user-profile">
+        <div class="user-avatar">
+          <span>👤</span>
+        </div>
+        <div class="user-info">
+          <span class="user-name">welcome Admin!!!</span>
+          <span class="user-date">{{ getCurrentDate() }}</span>
+        </div>
+        
+        <!-- Hover Dropdown -->
+        <div class="profile-dropdown-hover">
+          <button class="logout-btn" (click)="logout()">
+            <span class="material-icons" style="font-size: 18px;">logout</span>
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside
+    class="sidebar"
+    [class.collapsed]="isSidebarCollapsed"
+    [class.mobile-open]="isMobileMenuOpen"
+  >
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li *ngFor="let item of menuItems; let i = index" class="nav-item">
+          <!-- Main Navigation Link -->
+          <div
+            class="nav-link"
+            [class.active]="item.isActive"
+            [class.has-dropdown]="item.hasDropdown"
+            (click)="selectMenuItem(i, $event)"
+          >
+            <span class="nav-icon">{{ item.icon }}</span>
+            <span class="nav-label">{{ item.label }}</span>
+            <span
+              *ngIf="item.hasDropdown"
+              class="dropdown-arrow"
+              [class.rotated]="item.isOpen"
+            >
+              ▼
+              <!-- Dropdown Menu -->
+            </span>
+          </div>
+          <!-- Dropdown Menu now outside nav-link -->
+          <div
+            *ngIf="item.hasDropdown"
+            class="dropdown-menu"
+            [class.show]="item.isOpen"
+          >
+            <div
+              *ngFor="let dropdownItem of item.dropdownItems"
+              class="dropdown-link"
+              (click)="selectDropdownItem(i, dropdownItem, $event)"
+            >
+              <span class="dropdown-label">{{ dropdownItem.label }}</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <ng-content></ng-content>
+
+  <!-- Mobile Overlay -->
+  <div
+    class="mobile-overlay"
+    [class.active]="isMobileMenuOpen"
+    (click)="closeMobileMenu()"
+  ></div>
+</div>

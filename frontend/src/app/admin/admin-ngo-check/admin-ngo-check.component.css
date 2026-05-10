@@ -1,0 +1,13 @@
+.main-content {
+  grid-area: main;
+  background: #f8fafc;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  height: 100%;
+}
+
+.app-container.dark-mode .main-content {
+  background: #1a202c;
+}

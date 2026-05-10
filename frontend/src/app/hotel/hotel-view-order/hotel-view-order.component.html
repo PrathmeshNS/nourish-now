@@ -1,0 +1,226 @@
+<app-hotel-navbar></app-hotel-navbar>
+
+<div class="ngo-cards-container">
+  <!-- Background Elements -->
+  <div class="bg-decoration bg-decoration-1"></div>
+  <div class="bg-decoration bg-decoration-2"></div>
+  <div class="bg-decoration bg-decoration-3"></div>
+
+  <div class="cards-wrapper">
+    <div class="cards-grid">
+      <!-- NGO Card -->
+      <div 
+        class="ngo-card" 
+        *ngFor="let tempMeal of tempMealDetails; let i = index"
+        >
+        
+        <!-- Card Background -->
+        <div class="card-background" style="background-image: url('https://images.unsplash.com/photo-1593113563332-f14d8d1e289c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
+          <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);"></div>
+        </div>
+
+        <!-- Default Content (Always Visible) -->
+        <div class="card-content default-content">
+          <!-- NGO Illustration -->
+          <div class="ngo-illustration">
+            <div class="illustration-container">
+              <!-- People Illustration -->
+              <div class="people-group">
+                <div class="person person-1">
+                  <div class="person-body">
+                    <div class="person-head"></div>
+                    <div class="person-torso"></div>
+                  </div>
+                  <div class="held-item globe">
+                    <div class="globe-lines">
+                      <div class="globe-line horizontal"></div>
+                      <div class="globe-line vertical"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="person person-2">
+                  <div class="person-body">
+                    <div class="person-head"></div>
+                    <div class="person-torso"></div>
+                  </div>
+                </div>
+
+                <div class="person person-3">
+                  <div class="person-body">
+                    <div class="person-head"></div>
+                    <div class="person-torso"></div>
+                  </div>
+                </div>
+
+                <div class="person person-4">
+                  <div class="person-body">
+                    <div class="person-head"></div>
+                    <div class="person-torso"></div>
+                  </div>
+                  <div class="held-item donate-sign">
+                    <span class="donate-text">DONATE</span>
+                    <div class="money-bag">
+                      <span class="dollar-sign">$</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Central Heart -->
+              <div class="central-heart">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" 
+                        fill="#ff6b6b"/>
+                </svg>
+                <div class="heart-pulse"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NGO Basic Info -->
+          <div class="ngo-basic-info">
+            <h3 class="ngo-name">{{tempMeal.ngoUsers.name}}</h3>
+            <div class="ngo-badges">
+              <span class="badge verified" *ngIf="tempMeal.ngoUsers.status">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="20,6 9,17 4,12"/>
+                </svg>
+                Verified
+              </span>
+              <span class="badge rating">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/>
+                </svg>
+                <!-- {{t.rating}} -->
+              </span>
+              <!-- <span class="badge category">{{ngo.category}}</span> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Hover Content (Shown on Hover) -->
+        <div class="card-content hover-content">
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button 
+              class="action-btn accept-btn"
+              (click)="acceptNgo(tempMeal)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20,6 9,17 4,12"/>
+              </svg>
+              <span>ACCEPT</span>
+            </button>
+            
+            <button 
+              class="action-btn reject-btn"
+              (click)="rejectNgo(tempMeal)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+              <span>REJECT</span>
+            </button>
+          </div>
+
+          <!-- Detailed Information -->
+          <div class="detailed-info">
+            <div class="info-section">
+              <h4 class="info-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                Complete Address:
+              </h4>
+              <p class="info-content">{{tempMeal.ngoUsers.address}}</p>
+            </div>
+
+            <div class="info-section">
+              <h4 class="info-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Contact No:
+              </h4>
+              <p class="info-content">
+                <a href="tel:{{tempMeal.ngoUsers.contactNo}}" class="phone-link">{{tempMeal.ngoUsers.contactNo}}</a>
+              </p>
+            </div>
+
+            <div class="info-row">
+              <div class="info-section">
+                <h4 class="info-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l8-4v18"/>
+                    <path d="M19 21V9.5l-6-2.7"/>
+                  </svg>
+                  City:
+                </h4>
+                <p class="info-content">{{tempMeal.ngoUsers.city}}</p>
+              </div>
+
+              <div class="info-section">
+                <h4 class="info-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="9" y1="9" x2="15" y2="9"/>
+                    <line x1="9" y1="12" x2="15" y2="12"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                  </svg>
+                  Pincode:
+                </h4>
+                <p class="info-content">{{tempMeal.ngoUsers.pincode}}</p>
+              </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-number">{{tempMeal.ngoUsers.dateOfJoining}}</span>
+                  <span class="stat-label">FromActive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Indicator -->
+        <div class="status-indicator" [class]="'status-' + tempMeal.mealBookingStatus" *ngIf="tempMeal.mealBookingStatus !== mealType.HOLDING">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline *ngIf="tempMeal.mealBookingStatus === mealType.ACCEPTED" points="20,6 9,17 4,12"/>
+            <g *ngIf="tempMeal.mealBookingStatus === mealType.REJECTED">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </g>
+          </svg>
+        </div>
+
+    <!-- Load More Button -->
+    <div class="load-more-section" *ngIf="hasMoreNgos">
+      <button class="load-more-btn" (click)="loadMoreNgos()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Load More NGOs</span>
+        <span *ngIf="isLoading" class="loading-spinner"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" [class.show]="showToast" [class]="'toast-' + toastType">
+    <div class="toast-content">
+      <div class="toast-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline *ngIf="toastType === 'success'" points="20,6 9,17 4,12"/>
+          <g *ngIf="toastType === 'error'">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </g>
+        </svg>
+      </div>
+      <span class="toast-message">{{toastMessage}}</span>
+    </div>
+  </div>
+</div>

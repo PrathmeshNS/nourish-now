@@ -1,0 +1,112 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    animation: gradientShift 15s ease infinite;
+    background-size: 400% 400%;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.contribution-tracker {
+    padding: 2rem;
+    min-height: 100vh;
+    /* background: linear-gradient(135deg, #91a3f2 0%, #775d90 100%); */
+}
+
+.header-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.description {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #ff7e00, #ff0080);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+.gradient-bg {
+    background: linear-gradient(to right, #ff7e00, #ff0080);
+}
+
+.btn-gradient {
+    background: linear-gradient(to right, #ff7e00, #ff0080);
+    border: none;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.controls-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: none;
+}
+
+.card {
+    border: none;
+    overflow: hidden;
+    width: 84%;
+    margin: 0 auto;
+}
+
+.card-header {
+    border-bottom: none;
+    justify-content: center;
+    display: flex;
+}
+
+.text-orange {
+    color: #ff7e00;
+}
+
+.bg-purple {
+    background-color: #8a2be2;
+}
+
+/* Table styling */
+.table th {
+    font-weight: 600;
+    border-top: none;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contribution-tracker {
+        padding: 1rem;
+    }
+
+    .gradient-text {
+        font-size: 2rem;
+    }
+}

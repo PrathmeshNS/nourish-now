@@ -1,0 +1,369 @@
+.main-content {
+  grid-area: main;
+  background: #f8fafc;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  height: 100%;
+  width: 100%;
+}
+
+.app-container.dark-mode .main-content {
+  background: #1a202c;
+}
+
+/* Main Container */
+.history-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 85vh;
+}
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.page-title i {
+  font-size: 36px;
+  color: #f59e0b;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Table Wrapper */
+.table-wrapper {
+  background: white;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* Table Header */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: white;
+}
+
+.table-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.total-records {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.pickup {
+  background-color: #10b981;
+}
+
+.legend-dot.delivery {
+  background-color: #3b82f6;
+}
+
+/* Table Container */
+.table-container {
+  overflow-x: auto;
+}
+
+/* Table Styles */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+/* Table Header */
+.history-table thead {
+  background-color: #f1f5f9;
+}
+
+.history-table th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  background-color: #f1f5f9;
+}
+
+/* Column Widths */
+.sr-no-col {
+  width: 8%;
+}
+
+.hotel-col {
+  width: 25%;
+}
+
+.ngo-col {
+  width: 25%;
+}
+
+.date-col {
+  width: 15%;
+}
+
+.time-col {
+  width: 12%;
+}
+
+.type-col {
+  width: 15%;
+}
+
+/* Table Body */
+.history-table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.history-table tbody tr:hover {
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.even-row {
+  background-color: #fafbfc;
+}
+
+.even-row:hover {
+  background-color: #f1f5f9;
+}
+
+/* Table Cells */
+.history-table td {
+  padding: 16px 12px;
+  vertical-align: middle;
+  color: #374151;
+}
+
+/* Serial Number */
+.sr-no {
+  font-weight: 600;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Hotel and NGO Info */
+.hotel-info,
+.ngo-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hotel-info i {
+  color: #f59e0b;
+  font-size: 18px;
+}
+
+.ngo-info i {
+  color: #ef4444;
+  font-size: 18px;
+}
+
+.hotel-name,
+.ngo-name {
+  font-weight: 500;
+}
+
+/* Date and Time */
+.date,
+.time {
+  font-family: "Courier New", monospace;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+/* Type Badge */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.type-pickup {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.type-delivery {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.type-badge i {
+  font-size: 14px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+}
+
+.empty-state i {
+  font-size: 64px;
+  color: #d1d5db;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #374151;
+}
+
+.empty-state p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .history-container {
+    padding: 10px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .page-title i {
+    font-size: 28px;
+  }
+
+  .table-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .legend {
+    justify-content: center;
+  }
+
+  .history-table {
+    font-size: 12px;
+  }
+
+  .history-table th,
+  .history-table td {
+    padding: 12px 8px;
+  }
+
+  .hotel-info span,
+  .ngo-info span {
+    display: none;
+  }
+
+  .type-badge {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sr-no-col {
+    width: 10%;
+  }
+
+  .hotel-col {
+    width: 20%;
+  }
+
+  .ngo-col {
+    width: 20%;
+  }
+
+  .date-col {
+    width: 18%;
+  }
+
+  .time-col {
+    width: 15%;
+  }
+
+  .type-col {
+    width: 17%;
+  }
+
+  .hotel-info,
+  .ngo-info {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hotel-info i,
+  .ngo-info i {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem;
+  }
+}

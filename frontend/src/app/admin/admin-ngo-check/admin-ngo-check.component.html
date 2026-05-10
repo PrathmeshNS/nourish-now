@@ -1,0 +1,16 @@
+<app-admin-navbar (themeToggle)="toggleTheme()">
+  <main class="main-content">
+    <div *ngIf="verified; then verifiedNgo; else unVerifiedNgo"></div>
+  </main>
+
+</app-admin-navbar>
+
+<ng-template #verifiedNgo>
+  <app-verified-card [verifiedUser]="getAllVerifiedNgo()"></app-verified-card>
+</ng-template>
+
+<ng-template #unVerifiedNgo>
+  <app-unverified-card
+    [unVerifiedUser]="getAllUnVerifiedNgo()"
+  ></app-unverified-card>
+</ng-template>

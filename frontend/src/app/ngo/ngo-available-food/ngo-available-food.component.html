@@ -1,0 +1,112 @@
+<body>
+  <app-ngo-navbar> </app-ngo-navbar>
+  <div class="container-fluid min-vh-100 py-4">
+    <div class="row justify-content-center g-4">
+      <div
+        class="col-12 col-sm-6 col-md-4 col-lg-3"
+        *ngFor="let available of availableFood"
+      >
+        <div class="main-card shadow-lg h-100 d-flex flex-column">
+          <!-- Header Section -->
+          <div class="card-header-section">
+            <div class="illustration-container">
+              <img
+                src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Available Food Donation"
+                class="illustration-img"
+                style="object-fit: cover;"
+              />
+            </div>
+            <h3 class="card-title">{{ available.hotelUsers.name }}</h3>
+          </div>
+
+          <!-- Content Section -->
+          <div class="card-body-section flex-grow-1">
+            <!-- Food Items -->
+            <div class="food-section mb-3">
+              <div class="food-grid">
+                <div
+                  class="food-item"
+                  *ngFor="let item of available.foodItem; let i = index"
+                >
+                  <span class="item-number">{{ i + 1 }}</span>
+                  <span class="item-name">{{ item }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="action-section mb-3">
+              <button
+                class="btn btn-request w-100"
+                (click)="requestFood(availableFood.indexOf(available))"
+                [disabled]="isLoading">
+                <span *ngIf="!isLoading">
+                  <i class="fas fa-heart me-2"></i>
+                  REQUEST A FOOD
+                </span>
+                <span *ngIf="isLoading">
+                  <i class="fas fa-spinner fa-spin me-2"></i>
+                  Processing...
+                </span>
+              </button>
+            </div>
+
+            <!-- Address Section -->
+            <div class="address-section">
+              <div class="address-header mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i>
+                <span>Complete Address</span>
+              </div>
+
+              <div class="address-details">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="info-item">
+                      <small class="info-label">Delivery</small>
+                      <div class="info-value">
+                        {{ available.typeOfProviding }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="info-item">
+                      <small class="info-label">Approx Person Can Eat</small>
+                      <div class="info-value">
+                        {{ available.approxPersonCanEat }}
+                      </div>
+                    </div>
+                  </div>
+                    <div class="col-6">
+                    <div class="info-item">
+                      <small class="info-label">City</small>
+                      <div class="info-value">
+                        {{ available.hotelUsers.city }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="info-item">
+                      <small class="info-label">Pincode</small>
+                      <div class="info-value">
+                        {{ available.hotelUsers.pincode }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="info-item">
+                      <small class="info-label">Street Address</small>
+                      <div class="info-value">
+                        {{ available.hotelUsers.address }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- END Card Column -->
+    </div>
+  </div>
+</body>
