@@ -43,4 +43,5 @@ desktop.ini
 
 # Env variables / Secrets
 .env
+backend/.env
 *.pem

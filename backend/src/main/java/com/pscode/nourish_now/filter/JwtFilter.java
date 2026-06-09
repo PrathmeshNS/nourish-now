@@ -51,7 +51,7 @@ public class JwtFilter extends OncePerRequestFilter {
         } catch (JwtException e) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().println(e.getMessage());
-            // throw new ServletException(e.getMessage());
+            return; // stop further processing on invalid token
         }
         filterChain.doFilter(request, response);
     }

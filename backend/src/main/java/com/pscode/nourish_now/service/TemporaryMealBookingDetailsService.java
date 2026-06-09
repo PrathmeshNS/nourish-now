@@ -64,9 +64,9 @@ public class TemporaryMealBookingDetailsService {
 
     public ResponseEntity<?> saveTempMeal(TemporaryMealBookingDetails temporaryMealBookingDetails) {
         temporaryMealBookingDetails.setMealBookingStatus(MealBookingStatus.HOLDING);
-        System.out.println(temporaryMealBookingDetails);
+        logger.debug("Saving temporary meal booking: {}", temporaryMealBookingDetails);
         temporaryMealBookingDetails.setNgoUsers(userService.findUserById(temporaryMealBookingDetails.getNgoUsers().getId()));
-        System.out.println(temporaryMealBookingDetails);
+        logger.debug("After populating NGO user: {}", temporaryMealBookingDetails);
         if (mealDetailsRepository.save(temporaryMealBookingDetails) != null) {
             logger.info("in if Condition!!");
             return new ResponseEntity<>("Data Inserted Successfully!!", HttpStatus.CREATED);
@@ -76,15 +76,15 @@ public class TemporaryMealBookingDetailsService {
 
     public ResponseEntity<?> approveBooking(Long tmdId) {
         TemporaryMealBookingDetails details = mealDetailsRepository.findByTmdId(tmdId);
-        System.out.println(details);
+        logger.debug("Approving booking details: {}", details);
         if (details != null) {
             History history = new History();
             history.setHotelUsers(details.getFood().getHotelUsers());
             history.setNgoUsers(details.getNgoUsers());
             history.setTypeOfProviding(details.getFood().getTypeOfProviding());
             History sendToUserHistory = historyService.saveHistory(history);
-            if (sendToUserHistory != null) {
-                System.out.println(history);
+                if (sendToUserHistory != null) {
+                    logger.debug("Saved history: {}", history);
                     logger.info("History Record Inserted Successfully!!!");
                 if (mealDetailsRepository.deleteByTmdId(tmdId)>0) {
                     logger.info("Temporary Meal record Deleted Successfully!!!");

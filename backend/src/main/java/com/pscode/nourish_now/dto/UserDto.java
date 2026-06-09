@@ -14,7 +14,7 @@ public class UserDto {
     private Long id;
     private String name;
     private String email;
-    private String password;
+    // password intentionally omitted from DTO to avoid accidental exposure
     private String address;
     private String registrationNo;
     private String dateOfJoining;

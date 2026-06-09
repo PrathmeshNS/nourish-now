@@ -30,6 +30,8 @@ import java.util.List;
 @EnableMethodSecurity
 public class SecurityConfiguration {
 
+    private final String frontendOrigin = System.getenv().getOrDefault("APP_FRONTEND_ORIGIN", "http://localhost:4200");
+
     @Autowired
     private UserDetailsService userDetailsService;
 
@@ -78,7 +80,7 @@ public class SecurityConfiguration {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200")); // Angular origin
+        config.setAllowedOrigins(List.of(frontendOrigin));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
 //        config.setAllowCredentials(true);

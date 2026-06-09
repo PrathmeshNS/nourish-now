@@ -27,7 +27,7 @@ The platform offers distinct, tailored experiences for three types of users:
 
 - **Frontend:** Angular, TypeScript, Angular Material, Bootstrap
 - **Backend:** Java, Spring Boot, Spring Security, RESTful APIs
-- **Database:** (Configured via Spring Boot, e.g., MySQL or PostgreSQL)
+- **Database:** PostgreSQL (configured via Spring Boot)
 
 ## 📂 Project Structure
 

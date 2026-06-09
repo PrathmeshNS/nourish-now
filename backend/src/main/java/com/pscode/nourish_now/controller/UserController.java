@@ -22,10 +22,6 @@ public class UserController {
     @Autowired
     private UserService service;
 
-    @PostMapping("login")
-    public ResponseEntity<?> login(@RequestBody Users user) {
-        return service.loginUser(user);
-    }
 
     @GetMapping("get-by-id/{id}")
     public ResponseEntity<?> getUserById(@PathVariable("id") Long id) {

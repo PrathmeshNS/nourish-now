@@ -12,6 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Data
@@ -25,6 +26,8 @@ public class Users {
     private Long id;
     private String name;
     private String email;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ToString.Exclude
     private String password;
     private String address;
     private String registrationNo;
@@ -42,7 +45,6 @@ public class Users {
         dto.setId(id);
         dto.setName(name);
         dto.setEmail(email);
-        dto.setPassword(password);
         dto.setAddress(address);
         dto.setRegistrationNo(registrationNo);
         dto.setDateOfJoining(dateOfJoining);
