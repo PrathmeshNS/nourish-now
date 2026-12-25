@@ -57,6 +57,12 @@ public class GlobalExceptionHandler {
         if (exception instanceof ServletException)
             problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
 
+        if (problemDetail == null) {
+            problemDetail = ProblemDetail.forStatusAndDetail(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "An unexpected error occurred");
+        }
+
         return problemDetail;
 
     }

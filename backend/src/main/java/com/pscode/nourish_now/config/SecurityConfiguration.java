@@ -37,7 +37,7 @@ public class SecurityConfiguration {
 
     @Autowired
     private JwtFilter filter;
-
+    
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtFilter jwtFilter) throws Exception {
         return http

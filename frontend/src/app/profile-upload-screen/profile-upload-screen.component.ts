@@ -121,8 +121,7 @@ export class ProfileUploadScreenComponent implements OnInit{
 
     // Create FormData for file upload
     const formData = new FormData()
-    formData.append("profileImage", this.selectedFile)
-    formData.append("userId", this.getCurrentUserId()) // You'll need to implement this
+    formData.append("file", this.selectedFile)
 
     // Simulate upload progress
     const progressInterval = setInterval(() => {
@@ -162,7 +161,7 @@ export class ProfileUploadScreenComponent implements OnInit{
     // Example using fetch:
     console.log(this.selectedFile)
     try {
-      const response = await fetch("/api/upload-profile-image", {
+      const response = await fetch("http://localhost:8080/Profile/save-profile", {
         method: "POST",
         body: formData,
         headers: {
