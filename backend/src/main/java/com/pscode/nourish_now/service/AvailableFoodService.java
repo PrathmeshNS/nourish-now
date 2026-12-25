@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
@@ -34,14 +35,14 @@ public class AvailableFoodService {
     }
 
 
-    public AvailableFood saveAvailableFood(AvailableFood food) {
-        Users hotelUser = getHotelUser(food.getHotelUsers().getId());
-        food.setDateTime(SystemDateTimeProvider.returnDateTime());
-        assert hotelUser != null;
-        if (!hotelUser.getEmail().isEmpty()) {
-            return repository.save(food);
+    public AvailableFood saveAvailableFood(AvailableFood food, Authentication authentication) {
+        Users hotelUser = userService.fetchByUsername(authentication.getName());
+        if (hotelUser == null || !hotelUser.getRole().equals(UserRole.HOTEL)) {
+            return null;
         }
-        return null;
+        food.setHotelUsers(hotelUser);
+        food.setDateTime(SystemDateTimeProvider.returnDateTime());
+        return repository.save(food);
     }
 
     public long deleteAvailableFood(Long id) {
@@ -50,5 +51,9 @@ public class AvailableFoodService {
 
     public ResponseEntity<?> getFoodById(int aId) {
         return new ResponseEntity<>(repository.findfoodById(aId), HttpStatus.OK);
+    }
+
+    public AvailableFood findFoodById(Long aId) {
+        return repository.findById(aId).orElse(null);
     }
 }

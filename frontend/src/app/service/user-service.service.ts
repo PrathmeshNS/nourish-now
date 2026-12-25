@@ -98,6 +98,8 @@ export class UserServiceService {
 
 
   private storeUserId(id: Number, role: UserRole) {
+    sessionStorage.setItem('role', role.toString());
+    sessionStorage.setItem('verified', 'true');
     if (role.toString() == 'HOTEL') {
       sessionStorage.setItem('hId', id.toString())
     }

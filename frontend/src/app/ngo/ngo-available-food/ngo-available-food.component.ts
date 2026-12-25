@@ -63,16 +63,15 @@ export class NgoAvailableFoodComponent {
     this.temporaryMealService.addTemporaryMeal(temporaryMeal).subscribe({
       next: (value) => {
         console.log("from Next : ", value)
+        this.isLoading = false;
+        alert(`Food request submitted successfully! ${this.availableFood[index].hotelUsers.name} will contact you soon.`);
       },
       error: (err) => {
         console.log("from Error : ", err)
+        this.isLoading = false;
+        alert('Unable to submit the food request.');
       },
     })
-    // Simulate API call
-    setTimeout(() => {
-      this.isLoading = false;
-      alert(`Food request submitted successfully! ${this.availableFood[index].hotelUsers.name} will contact you soon.`);
-    }, 2000);
   }
 
   getAllAvailableFood() {

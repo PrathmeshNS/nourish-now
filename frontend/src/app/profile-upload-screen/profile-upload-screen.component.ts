@@ -187,7 +187,7 @@ export class ProfileUploadScreenComponent implements OnInit{
 
   private getAuthToken(): string {
     // Implement this method to get auth token
-    return localStorage.getItem("authToken") || ""
+    return sessionStorage.getItem("token") || ""
   }
 
   removeImage(): void {

@@ -25,8 +25,8 @@ export class AuthInterceptor implements HttpInterceptor {
         return next.handle(request).pipe(
             catchError((error: HttpErrorResponse) => {
                 if (error.status === 401) {
-                    // token expired or invalid
-                    // this.router.navigate(['/login']);
+                    sessionStorage.clear();
+                    this.router.navigate(['/login']);
                 }
                 if (error.status === 403) {
                     // token expired or invalid

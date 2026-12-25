@@ -132,17 +132,16 @@ export class HotelAddMealComponent {
       this.availableFoodService.addAvailableFood(this.avaiableFood).subscribe({
         next:(value)=> {
           console.log(value)
+          this.isSubmitting = false;
+          this.showToastMessage('Food donation submitted successfully! Thank you for your contribution.', 'success');
+          this.resetForm();
         },
         error:(err) =>{
           console.log(err)
+          this.isSubmitting = false;
+          this.showToastMessage('Unable to submit the food donation.', 'error');
         },
       })
-
-      this.isSubmitting = false;
-      this.showToastMessage('Food donation submitted successfully! Thank you for your contribution.', 'success');
-
-      // Reset form after successful submission
-      this.resetForm();
     }, 2000);
   }
 

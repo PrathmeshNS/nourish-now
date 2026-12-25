@@ -22,6 +22,7 @@ import { ContactUsComponent } from './contact-us/contact-us.component';
 import { AboutUsComponent } from './about-us/about-us.component';
 import { DonationComponent } from './donation/donation.component';
 import { ProfileUploadScreenComponent } from './profile-upload-screen/profile-upload-screen.component';
+import { RoleGuard } from './auth/role.guard';
 
 const routes: Routes = [
   {
@@ -56,7 +57,7 @@ const routes: Routes = [
     ]
   },
   {
-    path: 'hotel', children: [
+    path: 'hotel', canActivate: [RoleGuard], data: { roles: ['HOTEL'] }, children: [
       {
         path: '', component: HotelAddMealComponent, pathMatch: 'full'
       },
@@ -73,7 +74,7 @@ const routes: Routes = [
   },
 
   {
-    path: 'ngo', children: [
+    path: 'ngo', canActivate: [RoleGuard], data: { roles: ['NGO'] }, children: [
       {
         path: '', component: NgoAvailableFoodComponent, pathMatch: 'full'
       },
@@ -89,7 +90,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: 'admin', children: [
+    path: 'admin', canActivate: [RoleGuard], data: { roles: ['ADMIN'] }, children: [
       {
         path: '', component: AdminScreenComponent, pathMatch: 'full'
       },

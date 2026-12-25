@@ -5,6 +5,7 @@ import com.pscode.nourish_now.service.TemporaryMealBookingDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("temporary-meal-details")
@@ -14,8 +15,9 @@ public class TemporaryMealBookingDetailsController {
     private TemporaryMealBookingDetailsService bookingDetailsService;
 
     @PostMapping("add-temporary-data")
-    public ResponseEntity<?> addTemporaryData(@RequestBody TemporaryMealBookingDetails temporaryMealBookingDetails) {
-        return bookingDetailsService.saveTempMeal(temporaryMealBookingDetails);
+    public ResponseEntity<?> addTemporaryData(@RequestBody TemporaryMealBookingDetails temporaryMealBookingDetails,
+                                               Authentication authentication) {
+        return bookingDetailsService.saveTempMeal(temporaryMealBookingDetails, authentication);
     }
 
     @GetMapping("get-all-meal")
@@ -24,23 +26,27 @@ public class TemporaryMealBookingDetailsController {
     }
 
     @GetMapping("get-hotel-booked-meal/{id}")
-    public ResponseEntity<?> getHotelBookingDetails(@PathVariable("id") Long id) {
-        return bookingDetailsService.getHotelBooking(id);
+    public ResponseEntity<?> getHotelBookingDetails(@PathVariable("id") Long id,
+                                                    Authentication authentication) {
+        return bookingDetailsService.getHotelBooking(id, authentication);
     }
 
     @GetMapping("get-ngo-booked-meal/{id}")
-    public ResponseEntity<?> getNgoBookingDetails(@PathVariable("id") Long id) {
-        return bookingDetailsService.getNgoBooking(id);
+    public ResponseEntity<?> getNgoBookingDetails(@PathVariable("id") Long id,
+                                                  Authentication authentication) {
+        return bookingDetailsService.getNgoBooking(id, authentication);
     }
 
     @GetMapping("approve-food/{tmdId}")
-    public ResponseEntity<?> approveFood(@PathVariable("tmdId") Long tmdId) {
-        return bookingDetailsService.approveBooking(tmdId);
+    public ResponseEntity<?> approveFood(@PathVariable("tmdId") Long tmdId,
+                                         Authentication authentication) {
+        return bookingDetailsService.approveBooking(tmdId, authentication);
     }
 
     @GetMapping("reject-food/{tmdId}")
-    public ResponseEntity<?> rejectFood(@PathVariable("tmdId") Long tmdId) {
-        return bookingDetailsService.rejectBooking(tmdId);
+    public ResponseEntity<?> rejectFood(@PathVariable("tmdId") Long tmdId,
+                                        Authentication authentication) {
+        return bookingDetailsService.rejectBooking(tmdId, authentication);
     }
 
 

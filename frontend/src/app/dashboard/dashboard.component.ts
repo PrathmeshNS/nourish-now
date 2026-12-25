@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { trigger, transition, style, animate, keyframes } from '@angular/animations';
+import { UserServiceService } from '../service/user-service.service';
 
 interface Activity {
   name: string;
@@ -73,14 +74,14 @@ export class DashboardComponent {
   animatedDonorCount: number = 0;
 
   // Target values
-  ngoCount: number = 455;
-  hotelCount: number = 455;
-  donorCount: number = 455;
+  ngoCount: number = 0;
+  hotelCount: number = 0;
+  donorCount: number = 0;
 
   // Impact data
-  todayMeals: number = 1247;
-  peopleFed: number = 892;
-  wasteReduced: number = 750;
+  todayMeals: number = 0;
+  peopleFed: number = 0;
+  wasteReduced: number = 0;
 
   // Visual elements
   floatingFoods: string[] = ['🍛', '🍞', '🥗', '🍎', '🥘', '🍲'];
@@ -98,54 +99,28 @@ export class DashboardComponent {
     { delay: '8s', left: '90%', size: '1rem' }
   ];
 
-  liveActivities: Activity[] = [
-    {
-      name: 'Hotel Sunshine',
-      action: 'donated 25 meals',
-      details: 'Vam bhat, Papad, Masale bhat and more delicious items',
-      time: '2 minutes ago',
-      avatar: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      foodImage: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      type: 'donation',
-      typeIcon: 'fas fa-gift'
-    },
-    {
-      name: 'Hope Foundation',
-      action: 'picked up donation',
-      details: 'Successfully collected 25 meals from Hotel Sunshine',
-      time: '15 minutes ago',
-      avatar: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      foodImage: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      type: 'pickup',
-      typeIcon: 'fas fa-truck'
-    },
-    {
-      name: 'Blue Owens Restaurant',
-      action: 'joined as partner',
-      details: 'New restaurant partner ready to donate excess food',
-      time: '1 hour ago',
-      avatar: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      foodImage: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      type: 'registration',
-      typeIcon: 'fas fa-user-plus'
-    },
-    {
-      name: 'Care Foundation',
-      action: 'distributed 120 meals',
-      details: 'Food distribution completed in Gandhi Nagar area',
-      time: '2 hours ago',
-      avatar: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      foodImage: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-za8VRmF8yBnCjBmhe1RB1QLVQDeniM.png',
-      type: 'distribution',
-      typeIcon: 'fas fa-hands'
-    }
-  ];
+  liveActivities: Activity[] = [];
 
-  constructor() { }
+  constructor(private userService: UserServiceService) { }
 
   ngOnInit(): void {
-    this.animateCounters();
-    this.simulateLiveUpdates();
+    this.loadRealPartnerCounts();
+  }
+
+  private loadRealPartnerCounts(): void {
+    this.userService.getNoOfActiveNgo().subscribe({
+      next: count => {
+        this.ngoCount = count;
+        this.animateCounters();
+      }
+    });
+    this.userService.getNoOfActiveHotel().subscribe({
+      next: count => {
+        this.hotelCount = count;
+        this.donorCount = count;
+        this.animateCounters();
+      }
+    });
   }
 
   animateCounters(): void {
@@ -175,14 +150,6 @@ export class DashboardComponent {
         clearInterval(donorInterval);
       }
     }, 70);
-  }
-
-  simulateLiveUpdates(): void {
-    setInterval(() => {
-      this.todayMeals += Math.floor(Math.random() * 3) + 1;
-      this.peopleFed += Math.floor(Math.random() * 2) + 1;
-      this.wasteReduced += Math.floor(Math.random() * 5) + 1;
-    }, 5000);
   }
 
   joinAsNGO(): void {

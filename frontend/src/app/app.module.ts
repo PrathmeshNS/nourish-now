@@ -40,6 +40,7 @@ import { AboutUsComponent } from './about-us/about-us.component';
 import { DonationComponent } from './donation/donation.component';
 import { AuthInterceptor } from './auth/auth.interceptor';
 import { ProfileUploadScreenComponent } from './profile-upload-screen/profile-upload-screen.component';
+import { RoleGuard } from './auth/role.guard';
 
 
 @NgModule({
@@ -87,7 +88,7 @@ import { ProfileUploadScreenComponent } from './profile-upload-screen/profile-up
     MatInputModule,
     MatFormFieldModule
   ],
-  providers: [{
+  providers: [RoleGuard, {
     provide: HTTP_INTERCEPTORS,
     useClass: AuthInterceptor,
     multi: true

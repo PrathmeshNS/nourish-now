@@ -107,7 +107,7 @@
       </li>
       
       <li class="mobile-nav-item">
-        <a  [routerLink]="['/']" class="mobile-nav-link" (click)="setActiveLink('donate'); closeMobileMenu()">
+        <a  [routerLink]="['/donation']" class="mobile-nav-link" (click)="setActiveLink('donate'); closeMobileMenu()">
           <i class="fas fa-hand-holding-heart"></i>
           <span>Donate</span>
         </a>
@@ -146,7 +146,7 @@
       </li>
       
       <li class="mobile-nav-item">
-        <a href="#" class="mobile-nav-link login" (click)="setActiveLink('login'); closeMobileMenu()">
+        <a [routerLink]="['/login']" class="mobile-nav-link login" (click)="setActiveLink('login'); closeMobileMenu()">
           <i class="fas fa-sign-in-alt"></i>
           <span>Login</span>
         </a>
